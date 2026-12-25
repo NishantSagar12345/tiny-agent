@@ -119,5 +119,6 @@ def run_agent(question, model=ask_claude, max_steps=5, verbose=False):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # so Windows prints symbols such as × correctly
     question = " ".join(sys.argv[1:]) or "What will pasta cost for 4 people? Check the menu."
     print("\nAnswer:", run_agent(question, verbose=True))
