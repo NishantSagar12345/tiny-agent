@@ -33,7 +33,7 @@ class State(TypedDict):
 
 
 def should_continue(state):
-    """YOUR PART: decide where the graph goes after the model has replied.
+    """Decide where the graph goes after the model has replied.
 
     Return the string "end" or the string "tools".
 
@@ -45,7 +45,11 @@ def should_continue(state):
 
     There are two different reasons to end. In every other case, run the tools.
     """
-    raise NotImplementedError("Your part: write should_continue")
+    if "answer" in state["action"]:
+        return "end"  # the model has finished
+    if state["steps"] >= state["max_steps"]:
+        return "end"  # the step limit is reached
+    return "tools"
 
 
 def parse_action(reply):
