@@ -62,8 +62,3 @@ In my own words:
 - It remembers nothing between runs.
 - The model can still misread a note or give a wrong answer.
 - It has been tried only on Windows, with a few real runs.
-
-## Who made what
-
-Built with Claude Code. Claude wrote the code and the tests, including the stop decision (`should_continue`).
-I wrote: the "What I learned" summary. I also chose LangGraph and suggested using a counter in the state to stop the loop.
